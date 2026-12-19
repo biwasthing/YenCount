@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="100 yen coin illustration">
+  <circle cx="32" cy="32" r="30" fill="#8a8f96"/>
+  <circle cx="32" cy="32" r="26" fill="#d5d8dc"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#a8adb3" stroke-width="1.5"/>
+  <text x="32" y="30" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#3f444a">100</text>
+  <text x="32" y="44" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="8" fill="#3f444a">YEN</text>
+</svg>

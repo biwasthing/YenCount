@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 56" role="img" aria-label="1000 yen note illustration">
+  <rect x="1" y="1" width="118" height="54" rx="4" fill="#2f4f6f"/>
+  <rect x="4" y="4" width="112" height="48" rx="3" fill="#6d93b3"/>
+  <rect x="8" y="8" width="104" height="40" rx="2" fill="#d4e4f0"/>
+  <rect x="12" y="12" width="28" height="32" rx="2" fill="#3d6488"/>
+  <circle cx="26" cy="26" r="8" fill="#b7d0e4"/>
+  <path d="M18 38c2-6 14-6 16 0" fill="#b7d0e4"/>
+  <text x="78" y="26" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#243e58">1000</text>
+  <text x="78" y="40" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="8" fill="#2f4f6f">YEN</text>
+</svg>

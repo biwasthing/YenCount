@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1f4b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="金種計算機">
+  <meta name="application-name" content="金種計算機">
+  <meta name="description" content="日本円の紙幣・硬貨を枚数入力して合計金額を計算する金種計算機">
+  <title>金種計算機</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="apple-touch-startup-image" href="assets/splash/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="assets/splash/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="assets/splash/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="assets/splash/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="assets/splash/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="assets/splash/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="assets/splash/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="assets/splash/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)">
+  <link rel="apple-touch-startup-image" href="assets/splash/splash-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="assets/splash/splash-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="apple-touch-startup-image" href="assets/splash/splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <p class="brand-kicker" data-i18n="appKicker">CASH COUNT</p>
+        <h1 data-i18n="appTitle">金種計算機</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="langBtn" aria-label="Switch language">EN</button>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">☾</button>
+        <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Toggle sound">♪</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="total-card" aria-live="polite">
+        <p class="total-label" data-i18n="grandTotal">合計金額</p>
+        <p class="total-amount" id="grandTotal">¥0</p>
+        <div class="total-meta">
+          <span id="noteCountLabel">紙幣 0枚</span>
+          <span id="coinCountLabel">硬貨 0枚</span>
+          <span id="pieceCountLabel">合計 0枚</span>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Tools">
+        <button type="button" class="tool-btn" id="countBtn" data-i18n="countPieces">枚数計算</button>
+        <button type="button" class="tool-btn" id="csvBtn" data-i18n="exportCsv">CSV出力</button>
+        <button type="button" class="tool-btn" id="printBtn" data-i18n="printReport">印刷</button>
+      </section>
+
+      <section class="group" aria-labelledby="notesHeading">
+        <h2 id="notesHeading" data-i18n="banknotes">紙幣</h2>
+        <div class="denom-list" id="noteList"></div>
+      </section>
+
+      <section class="group" aria-labelledby="coinsHeading">
+        <h2 id="coinsHeading" data-i18n="coins">硬貨</h2>
+        <div class="denom-list" id="coinList"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-bar" aria-label="Record actions">
+      <button type="button" class="action-btn" id="saveBtn" data-i18n="save">保存</button>
+      <button type="button" class="action-btn" id="loadBtn" data-i18n="load">読込</button>
+      <button type="button" class="action-btn" id="deleteBtn" data-i18n="delete">削除</button>
+      <button type="button" class="action-btn" id="historyBtn" data-i18n="history">履歴</button>
+      <button type="button" class="action-btn action-clear" id="clearBtn" data-i18n="clear">クリア</button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal">
+      <header class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button type="button" class="icon-btn modal-close" id="modalClose" aria-label="Close">×</button>
+      </header>
+      <div class="modal-body" id="modalBody"></div>
+      <footer class="modal-foot" id="modalFoot"></footer>
+    </div>
+  </div>
+
+  <aside class="install-banner" id="installBanner" hidden>
+    <p id="installText" data-i18n="installAndroid">ホーム画面に追加すると、オフラインでも使えます。</p>
+    <div class="install-actions">
+      <button type="button" class="install-btn" id="installBtn" data-i18n="installAction">インストール</button>
+      <button type="button" class="install-dismiss" id="installDismiss" data-i18n="installDismiss">閉じる</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" hidden role="status"></div>
+
+  <section class="print-report" id="printReport" aria-hidden="true"></section>
+
+  <script src="script.js"></script>
+</body>
+</html>

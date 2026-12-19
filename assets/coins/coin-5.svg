@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="5 yen coin illustration">
+  <circle cx="32" cy="32" r="30" fill="#b08d2a"/>
+  <circle cx="32" cy="32" r="26" fill="#e0c56a"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#c4a43a" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="6" fill="#f7efd2" stroke="#b08d2a" stroke-width="1.5"/>
+  <text x="32" y="22" text-anchor="middle" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#5c4810">5</text>
+  <text x="32" y="50" text-anchor="middle" font-family="Hiragino Sans, sans-serif" font-size="7" fill="#5c4810">YEN</text>
+</svg>
