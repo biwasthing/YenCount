@@ -1,4 +1,4 @@
-const CACHE_NAME = "kinshu-calculator-v4";
+const CACHE_NAME = "kinshu-calculator-v7";
 const PRECACHE = [
   "./",
   "./index.html",

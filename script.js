@@ -375,31 +375,27 @@
   function rowMarkup(row, copy) {
     const unit = row.type === "note" ? copy.unitNote : copy.unitCoin;
     return `
-      <article class="denom-row" data-value="${row.value}">
+      <article class="denom-row ${row.type}" data-value="${row.value}">
         <div class="denom-art ${row.type}">
           <img src="${row.image}" alt="${formatYen(row.value)}">
         </div>
-        <div class="denom-body">
-          <div class="denom-head">
-            <div class="denom-value">${formatYen(row.value)}</div>
-            <div class="denom-subtotal" data-subtotal="${row.value}">${formatYen(row.subtotal)}</div>
-          </div>
-          <div class="qty-row">
-            <button type="button" class="step-btn" data-step="-1" data-value="${row.value}" aria-label="-1">−</button>
-            <input
-              class="qty-input"
-              data-qty="${row.value}"
-              inputmode="numeric"
-              pattern="[0-9]*"
-              autocomplete="off"
-              enterkeyhint="next"
-              aria-label="${copy.qtyLabel(row.value)}"
-              value="${formatNumber(row.qty)}"
-            >
-            <span class="unit">${unit}</span>
-            <button type="button" class="step-btn" data-step="1" data-value="${row.value}" aria-label="+1">+</button>
-          </div>
+        <div class="denom-value">${formatYen(row.value)}</div>
+        <div class="qty-row">
+          <button type="button" class="step-btn" data-step="-1" data-value="${row.value}" aria-label="-1">−</button>
+          <input
+            class="qty-input"
+            data-qty="${row.value}"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            autocomplete="off"
+            enterkeyhint="next"
+            aria-label="${copy.qtyLabel(row.value)}"
+            value="${formatNumber(row.qty)}"
+          >
+          <span class="unit">${unit}</span>
+          <button type="button" class="step-btn" data-step="1" data-value="${row.value}" aria-label="+1">+</button>
         </div>
+        <div class="denom-subtotal" data-subtotal="${row.value}">${formatYen(row.subtotal)}</div>
       </article>
     `;
   }
